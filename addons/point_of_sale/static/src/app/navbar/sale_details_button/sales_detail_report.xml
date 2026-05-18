@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="point_of_sale.SaleDetailsReport">
+        <div class="pos-receipt">
+            <img t-attf-src="/web/image?model=res.company&amp;id={{pos.company.id}}&amp;field=logo" alt="Logo" class="pos-receipt-logo"/>
+            <br/>
+            <h1 t-esc="pos.company.name" />
+            <br/><br />
+
+            <div>
+                Fecha cierre
+                <span t-esc="date" class="pos-receipt-right-align"/>
+            </div>
+            <div>
+                Total Facturas
+                <span t-esc="nbr_invoices" class="pos-receipt-right-align"/>
+            </div>
+            <div>
+               EFECTIVO DE APERTURA
+                <span t-esc="opening_cash" class="pos-receipt-right-align"/>
+            </div>
+
+
+            <br/>
+            <div>------------------------</div>
+            <br/>
+
+            <div>
+                Detalle de venta
+            </div>
+            <br/>
+            <div>------------------------</div>
+            <br/>
+            <div t-foreach="payments" t-as="payment" t-key="payment_index">
+                <t t-esc="payment['name']" />
+                <span t-esc="formatCurrency(payment['total'], false)" class="pos-receipt-right-align"/>
+            </div>
+
+            <div>
+                Total:
+                <span t-esc="formatCurrency(currency.total_paid, false)" class="pos-receipt-right-align"/>
+            </div>
+
+            <br/>
+            <div>------------------------</div>
+            <br/>
+
+            <div>
+                General
+            </div>
+            <br/>
+            <div>------------------------</div>
+            <br/>
+            <div>
+               Venta
+                <span t-esc="formatCurrency(currency.total_paid, false)" class="pos-receipt-right-align"/>
+            </div>
+            <div>
+               Descuento
+                <span t-esc="formatCurrency(discount_amount, false)" class="pos-receipt-right-align"/>
+            </div>
+            <div>
+               TIP/PROPINA
+                <span t-esc="formatCurrency(tip_total, false)" class="pos-receipt-right-align"/>
+            </div>
+            <div>
+                Total:
+                <span t-esc="formatCurrency(currency.total_paid, false)" class="pos-receipt-right-align"/>
+            </div>
+            <br/>
+            <div>------------------------</div>
+            <br/>
+
+            <div>
+                Venta por mesero
+            </div>
+            <br/>
+            <div>------------------------</div>
+            <br/>
+
+            <div class="orderlines">
+                <!-- Encabezados -->
+                <div class="row" style="font-weight:bold; border-bottom:1px solid #000;">
+                    <div class="col-4">MESERO</div>
+                    <div class="col-2 text-right">VENTA</div>
+                    <div class="col-2 text-right">DESC.</div>
+                    <div class="col-2 text-right">TIP</div>
+                    <div class="col-2 text-right">TOTAL</div>
+                </div>
+
+                <!-- Datos -->
+                <t t-foreach="totals_mesero" t-as="line" t-key="line['mesero']">
+                    <div class="row">
+                        <div class="col-4">
+                            <t t-esc="line['mesero']" />
+                        </div>
+                        <div class="col-2 text-right">
+                            <t t-esc="formatCurrency(line['venta'], false)" />
+                        </div>
+                        <div class="col-2 text-right">
+                            <t t-esc="formatCurrency(line['descuento'], false)" />
+                        </div>
+                        <div class="col-2 text-right">
+                            <t t-esc="formatCurrency(line['tip'], false)" />
+                        </div>
+                        <div class="col-2 text-right">
+                            <t t-esc="formatCurrency(line['total'], false)" />
+                        </div>
+                    </div>
+                </t>
+            </div>
+
+            <br/>
+            <div>------------------------</div>
+            <br/>
+
+            <div>
+                Facturas
+            </div>
+            <br/>
+            <div>------------------------</div>
+            <br/>
+
+
+
+            <div class="orderlines">
+                <!-- Encabezados -->
+                <div class="row" style="font-weight:bold; border-bottom:1px solid #000;">
+                    <div class="col-3">SERIE</div>
+                    <div class="col-3">PAGO</div>
+                    <div class="col-2 text-right">TOTAL</div>
+                    <div class="col-2 text-right">TIP</div>
+                    <div class="col-2 text-right">NETO</div>
+                </div>
+
+                <!-- Datos 
+                <t t-foreach="invoiceList" t-as="line" t-key="line['serie']">
+                    <div class="row">
+                        <div class="col-3">
+                            <t t-esc="line['serie']" />
+                        </div>
+                        <div class="col-3">
+                            <t t-esc="line['payment']" />
+                        </div>
+                        <div class="col-2 text-right">
+                            <t t-esc="formatCurrency(line['total'], false)" />
+                        </div>
+                        <div class="col-2 text-right">
+                            <t t-esc="formatCurrency(line['tip'], false)" />
+                        </div>
+                        <div class="col-2 text-right">
+                            <t t-esc="formatCurrency(line['total_sin_tip'], false)" />
+                        </div>
+                    </div>
+                </t> -->
+<t t-foreach="invoiceList" t-as="inv_group" t-key="inv_group['name']">
+    <t t-foreach="inv_group['invoices']" t-as="line" t-key="line['serie']">
+        <div class="row">
+            <div class="col-3">
+                <t t-esc="line['serie']" />
+            </div>
+            <div class="col-3">
+                <t t-esc="line['payment']" />
+            </div>
+            <div class="col-2 text-right">
+                <t t-esc="formatCurrency(line['total'], false)" />
+            </div>
+            <div class="col-2 text-right">
+                <t t-esc="formatCurrency(line['tip'], false)" />
+            </div>
+            <div class="col-2 text-right">
+                <t t-esc="formatCurrency(line['total_sin_tip'], false)" />
+            </div>
+        </div>
+    </t>
+</t>
+
+            </div>
+
+            <div>
+                Venta por categoria:
+            </div>
+
+            <div class="orderlines">
+                <!-- Encabezados -->
+                <div class="row" style="font-weight:bold; border-bottom:1px solid #000;">
+                    <div class="col-6">CATEGORÍA</div>
+                    <div class="col-3 text-right">CANTIDAD</div>
+                    <div class="col-3 text-right">TOTAL EN Q</div>
+                </div>
+
+                <!-- Totales por categoría -->
+                <t t-foreach="products" t-as="category" t-key="category['name']">
+                    <div class="row">
+                        <div class="col-6">
+                            <t t-esc="category['name']" />
+                        </div>
+                        <div class="col-3 text-right">
+                            <t t-esc="category['total_qty']" />
+                        </div>
+                        <div class="col-3 text-right">
+                            <t t-esc="formatCurrency(category['total_paid'], false)" />
+                        </div>
+                    </div>
+                </t>
+            </div>
+            <br/>
+            <div>------------------------</div>
+            <br/>
+            <div>
+                Cierre por:
+                <span t-esc="pos.user.name" class="pos-receipt-right-align"/>
+            </div>
+        </div>
+    </t>
+
+</templates>
